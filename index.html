@@ -1,0 +1,1128 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SAVNAC</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --accent: #00ffd5;
+    --accent2: #00a995;
+    --bg: #020606;
+}
+
+body {
+    min-height: 100vh;
+    font-family: Arial, sans-serif;
+    color: white;
+    background: var(--bg);
+    overflow-x: hidden;
+}
+
+/* BACKGROUND */
+
+#background {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    background:
+        radial-gradient(ellipse at 50% 110%, #003c36, transparent 60%),
+        radial-gradient(ellipse at 10% 10%, #002b29, transparent 50%),
+        #020606;
+}
+
+.ambient {
+    position: absolute;
+    width: 650px;
+    height: 650px;
+    border-radius: 50%;
+    filter: blur(110px);
+    opacity: .35;
+    animation: ambientMove 18s ease-in-out infinite alternate;
+}
+
+.ambient.one {
+    background: var(--accent2);
+    top: -400px;
+    left: -200px;
+}
+
+.ambient.two {
+    background: #007f9c;
+    bottom: -450px;
+    right: -150px;
+    animation-delay: -8s;
+}
+
+.ambient.three {
+    background: var(--accent);
+    width: 350px;
+    height: 350px;
+    top: 40%;
+    left: 40%;
+    opacity: .12;
+}
+
+@keyframes ambientMove {
+    to {
+        transform: translate(180px,120px) scale(1.3);
+    }
+}
+
+.wave {
+    position: absolute;
+    width: 150%;
+    height: 300px;
+    left: -25%;
+    border-radius: 50%;
+    filter: blur(55px);
+    opacity: .16;
+    animation: waveMove 13s ease-in-out infinite alternate;
+}
+
+.wave.one {
+    top: 15%;
+    border-top: 3px solid var(--accent);
+}
+
+.wave.two {
+    top: 55%;
+    border-top: 3px solid #00a9c4;
+    animation-delay: -5s;
+}
+
+.wave.three {
+    top: 80%;
+    border-top: 3px solid var(--accent);
+    animation-delay: -9s;
+}
+
+@keyframes waveMove {
+    to {
+        transform: translateX(5%) rotate(7deg);
+    }
+}
+
+.star {
+    position: absolute;
+    border-radius: 50%;
+    background: #70ffe7;
+    box-shadow: 0 0 10px var(--accent);
+    animation: sparkle var(--duration) ease-in-out infinite;
+    animation-delay: var(--delay);
+}
+
+@keyframes sparkle {
+    0%,100% {
+        opacity: .08;
+        transform: scale(.4);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.5);
+    }
+}
+
+.grid-background {
+    position: absolute;
+    inset: 0;
+    opacity: .07;
+    background-image:
+        linear-gradient(rgba(0,255,210,.15) 1px,transparent 1px),
+        linear-gradient(90deg,rgba(0,255,210,.15) 1px,transparent 1px);
+    background-size: 75px 75px;
+}
+
+.vignette {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse,transparent 25%,rgba(0,0,0,.5));
+}
+
+/* NAVBAR */
+
+.navbar {
+    position: sticky;
+    top: 15px;
+    z-index: 100;
+    width: min(1150px,calc(100% - 35px));
+    min-height: 70px;
+    margin: 15px auto 0;
+    padding: 12px 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    background: rgba(2,15,15,.78);
+    backdrop-filter: blur(25px);
+    border: 1px solid rgba(0,255,213,.2);
+    border-radius: 17px;
+    box-shadow: 0 8px 40px rgba(0,0,0,.3);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 23px;
+    font-weight: 900;
+    letter-spacing: 3px;
+    cursor: pointer;
+}
+
+.logo-icon {
+    width: 37px;
+    height: 37px;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--accent);
+    border-radius: 10px;
+    color: var(--accent);
+}
+
+.nav-links {
+    display: flex;
+    gap: 5px;
+}
+
+.nav-links button,
+.nav-actions button {
+    padding: 11px 13px;
+    border: none;
+    border-radius: 9px;
+    background: transparent;
+    color: rgba(255,255,255,.7);
+    cursor: pointer;
+    transition: .25s;
+}
+
+.nav-links button:hover,
+.nav-links button.active {
+    background: rgba(0,255,213,.1);
+    color: var(--accent);
+}
+
+.nav-actions {
+    display: flex;
+    gap: 7px;
+}
+
+.nav-actions button {
+    border: 1px solid rgba(0,255,213,.2);
+    color: white;
+}
+
+.nav-actions button:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+/* PAGE LAYOUT */
+
+.page {
+    display: none;
+    width: 100%;
+    min-height: calc(100vh - 100px);
+    padding: 65px 25px 80px;
+    animation: pageIn .4s ease;
+}
+
+.page.active {
+    display: block;
+}
+
+@keyframes pageIn {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.page-heading {
+    text-align: center;
+    margin-bottom: 38px;
+}
+
+.page-heading h1 {
+    font-size: clamp(35px,6vw,65px);
+    letter-spacing: 5px;
+    color: white;
+    text-shadow: 0 0 25px rgba(0,255,213,.25);
+}
+
+.page-heading p {
+    margin-top: 12px;
+    color: rgba(255,255,255,.5);
+    letter-spacing: 2px;
+    font-size: 13px;
+}
+
+/* HOME */
+
+.home-content {
+    max-width: 1050px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.home-content h1 {
+    font-size: clamp(55px,10vw,105px);
+    letter-spacing: 9px;
+    font-weight: 900;
+    background: linear-gradient(120deg,#fff,var(--accent),#00a9d9);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 0 20px rgba(0,255,213,.2));
+}
+
+.home-content > p {
+    color: rgba(255,255,255,.5);
+    margin: 15px 0 45px;
+    letter-spacing: 3px;
+}
+
+/* BIG HOME BUTTONS */
+
+.home-buttons {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 20px;
+}
+
+.home-card {
+    position: relative;
+    min-height: 175px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 13px;
+    background: rgba(0,25,23,.55);
+    border: 1px solid rgba(0,255,213,.22);
+    border-radius: 18px;
+    color: white;
+    cursor: pointer;
+    overflow: hidden;
+    transition: .3s;
+}
+
+.home-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at center,rgba(0,255,213,.12),transparent 75%);
+    opacity: 0;
+    transition: .3s;
+}
+
+.home-card:hover {
+    transform: translateY(-7px);
+    border-color: var(--accent);
+    box-shadow: 0 12px 35px rgba(0,255,213,.12);
+}
+
+.home-card:hover::before {
+    opacity: 1;
+}
+
+.home-card .symbol {
+    font-size: 35px;
+    color: var(--accent);
+    position: relative;
+}
+
+.home-card h2 {
+    font-size: 19px;
+    letter-spacing: 2px;
+    position: relative;
+}
+
+.home-card span {
+    font-size: 12px;
+    color: rgba(255,255,255,.45);
+    position: relative;
+}
+
+/* SEARCH BARS */
+
+.search-box {
+    width: min(650px,100%);
+    height: 62px;
+    margin: 0 auto 35px;
+    display: flex;
+    align-items: center;
+    padding: 6px 8px 6px 20px;
+    background: rgba(0,15,15,.8);
+    border: 1px solid rgba(0,255,213,.3);
+    border-radius: 14px;
+    transition: .3s;
+}
+
+.search-box:focus-within {
+    border-color: var(--accent);
+    box-shadow: 0 0 25px rgba(0,255,213,.13);
+}
+
+.search-box .search-icon {
+    color: var(--accent);
+    font-size: 22px;
+    margin-right: 12px;
+}
+
+.search-box input {
+    flex: 1;
+    min-width: 0;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: white;
+    font-size: 14px;
+}
+
+.search-box input::placeholder {
+    color: rgba(255,255,255,.4);
+}
+
+.search-box button {
+    padding: 13px 23px;
+    border: none;
+    border-radius: 9px;
+    background: var(--accent);
+    color: #00120f;
+    font-weight: bold;
+    cursor: pointer;
+    transition: .25s;
+}
+
+.search-box button:hover {
+    box-shadow: 0 0 20px rgba(0,255,213,.5);
+}
+
+/* GAMES GRID */
+
+.games-container {
+    max-width: 1150px;
+    margin: 0 auto;
+}
+
+.games-grid {
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 19px;
+}
+
+.game-box {
+    height: 170px;
+    border: 1px solid rgba(0,255,213,.19);
+    border-radius: 15px;
+    background: rgba(0,25,23,.48);
+    transition: .3s;
+}
+
+.game-box:hover {
+    border-color: var(--accent);
+    background: rgba(0,255,213,.055);
+    transform: translateY(-4px);
+    box-shadow: 0 8px 25px rgba(0,255,213,.08);
+}
+
+/* PROXY PAGE */
+
+.proxy-container {
+    max-width: 850px;
+    margin: 70px auto;
+    text-align: center;
+}
+
+.proxy-container h1 {
+    font-size: clamp(45px,8vw,80px);
+    letter-spacing: 7px;
+    color: white;
+    text-shadow: 0 0 30px rgba(0,255,213,.35);
+}
+
+.proxy-container p {
+    color: rgba(255,255,255,.5);
+    margin: 20px 0 35px;
+    letter-spacing: 2px;
+}
+
+/* SIMPLE CONTENT PAGES */
+
+.simple-content {
+    max-width: 800px;
+    margin: 80px auto;
+    text-align: center;
+}
+
+.simple-content h1 {
+    font-size: 55px;
+    color: var(--accent);
+    letter-spacing: 5px;
+}
+
+/* MODALS */
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 500;
+    background: rgba(0,0,0,.75);
+    backdrop-filter: blur(10px);
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.modal.show {
+    display: flex;
+}
+
+.modal-content {
+    width: 100%;
+    max-width: 420px;
+    background: #061a19;
+    border: 1px solid rgba(0,255,213,.3);
+    border-radius: 18px;
+    padding: 27px;
+    box-shadow: 0 0 50px rgba(0,255,213,.1);
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 25px;
+    color: var(--accent);
+}
+
+.close {
+    background: transparent;
+    color: white;
+    border: none;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.setting {
+    padding: 15px 0;
+    border-bottom: 1px solid rgba(255,255,255,.08);
+}
+
+.setting label {
+    display: block;
+    margin-bottom: 12px;
+    font-size: 13px;
+}
+
+.setting select,
+.setting input[type="text"] {
+    width: 100%;
+    padding: 12px;
+    background: #092321;
+    color: white;
+    border: 1px solid rgba(0,255,213,.2);
+    border-radius: 8px;
+}
+
+.setting input[type="range"] {
+    width: 100%;
+    accent-color: var(--accent);
+}
+
+.setting input[type="checkbox"] {
+    accent-color: var(--accent);
+}
+
+.toggle {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.modal-action {
+    width: 100%;
+    padding: 13px;
+    margin-top: 18px;
+    border: none;
+    border-radius: 9px;
+    background: var(--accent);
+    color: #00120f;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.account-avatar {
+    width: 75px;
+    height: 75px;
+    margin: 0 auto 20px;
+    border: 1px solid var(--accent);
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 30px;
+    color: var(--accent);
+}
+
+.footer {
+    padding: 20px;
+    text-align: center;
+    color: rgba(255,255,255,.3);
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+#clock {
+    color: var(--accent);
+    margin-top: 7px;
+}
+
+@media(max-width:800px) {
+    .navbar {
+        flex-wrap: wrap;
+    }
+
+    .nav-links {
+        order: 3;
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    .nav-links button {
+        font-size: 11px;
+        padding: 9px;
+    }
+
+    .home-buttons {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    .games-grid {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    .home-card {
+        min-height: 145px;
+    }
+
+    .page {
+        padding-top: 45px;
+    }
+}
+
+@media(max-width:430px) {
+    .logo {
+        font-size: 18px;
+    }
+
+    .nav-actions button {
+        font-size: 11px;
+        padding: 9px;
+    }
+
+    .home-buttons {
+        gap: 12px;
+    }
+
+    .home-card {
+        min-height: 125px;
+    }
+
+    .game-box {
+        height: 125px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- BACKGROUND -->
+
+<div id="background">
+    <div class="ambient one"></div>
+    <div class="ambient two"></div>
+    <div class="ambient three"></div>
+    <div class="wave one"></div>
+    <div class="wave two"></div>
+    <div class="wave three"></div>
+    <div class="grid-background"></div>
+    <div id="stars"></div>
+    <div class="vignette"></div>
+</div>
+
+<!-- NAVIGATION -->
+
+<nav class="navbar">
+
+    <div class="logo" onclick="showPage('home')">
+        <div class="logo-icon">S</div>
+        SAVNAC
+    </div>
+
+    <div class="nav-links">
+        <button class="active" onclick="showPage('home')">Home</button>
+        <button onclick="showPage('proxy')">Proxy</button>
+        <button onclick="showPage('games')">Games</button>
+        <button onclick="showPage('chat')">Chat</button>
+    </div>
+
+    <div class="nav-actions">
+        <button onclick="openModal('settingsModal')">⚙ Settings</button>
+        <button onclick="openModal('accountModal')">◉ Account</button>
+    </div>
+
+</nav>
+
+<!-- HOME PAGE -->
+
+<section class="page active" id="home">
+
+    <div class="home-content">
+
+        <h1>SAVNAC</h1>
+        <p>YOUR DIGITAL SPACE. EXPLORE MORE.</p>
+
+        <div class="home-buttons">
+
+            <button class="home-card" onclick="showPage('home')">
+                <div class="symbol">⌂</div>
+                <h2>HOME</h2>
+                <span>Return to homepage</span>
+            </button>
+
+            <button class="home-card" onclick="showPage('proxy')">
+                <div class="symbol">⌕</div>
+                <h2>PROXY</h2>
+                <span>Explore the web</span>
+            </button>
+
+            <button class="home-card" onclick="showPage('games')">
+                <div class="symbol">▣</div>
+                <h2>GAMES</h2>
+                <span>Discover and play</span>
+            </button>
+
+            <button class="home-card" onclick="showPage('chat')">
+                <div class="symbol">◉</div>
+                <h2>CHAT</h2>
+                <span>Visit the community</span>
+            </button>
+
+            <button class="home-card" onclick="openModal('accountModal')">
+                <div class="symbol">♙</div>
+                <h2>ACCOUNT</h2>
+                <span>Your personal profile</span>
+            </button>
+
+            <button class="home-card" onclick="openModal('settingsModal')">
+                <div class="symbol">⚙</div>
+                <h2>SETTINGS</h2>
+                <span>Customize your experience</span>
+            </button>
+
+        </div>
+    </div>
+
+</section>
+
+<!-- GAMES PAGE -->
+
+<section class="page" id="games">
+
+    <div class="page-heading">
+        <h1>GAMES</h1>
+        <p>FIND YOUR NEXT FAVORITE GAME</p>
+    </div>
+
+    <div class="games-container">
+
+        <div class="search-box">
+            <span class="search-icon">⌕</span>
+            <input
+                type="text"
+                id="gameSearch"
+                placeholder="Search games..."
+                oninput="searchGames()">
+            <button onclick="searchGames()">Search</button>
+        </div>
+
+        <div class="games-grid" id="gamesGrid">
+
+            <div class="game-box" data-name=""></div>
+            <div class="game-box" data-name=""></div>
+            <div class="game-box" data-name=""></div>
+            <div class="game-box" data-name=""></div>
+
+            <div class="game-box" data-name=""></div>
+            <div class="game-box" data-name=""></div>
+            <div class="game-box" data-name=""></div>
+            <div class="game-box" data-name=""></div>
+
+            <div class="game-box" data-name=""></div>
+            <div class="game-box" data-name=""></div>
+            <div class="game-box" data-name=""></div>
+            <div class="game-box" data-name=""></div>
+
+            <div class="game-box" data-name=""></div>
+            <div class="game-box" data-name=""></div>
+            <div class="game-box" data-name=""></div>
+            <div class="game-box" data-name=""></div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- PROXY PAGE -->
+
+<section class="page" id="proxy">
+
+    <div class="proxy-container">
+
+        <h1>PROXY</h1>
+
+        <p>ENTER A WEBSITE OR SEARCH THE WEB</p>
+
+        <form class="search-box" onsubmit="proxySearch(event)">
+            <span class="search-icon">⌕</span>
+            <input
+                type="text"
+                id="proxyInput"
+                placeholder="Enter URL or search...">
+            <button type="submit">Go ↗</button>
+        </form>
+
+    </div>
+
+</section>
+
+<!-- CHAT PAGE -->
+
+<section class="page" id="chat">
+
+    <div class="simple-content">
+        <h1>CHAT</h1>
+        <p style="color:rgba(255,255,255,.5);margin-top:20px;">
+            Welcome to Savnac Chat.
+        </p>
+
+        <button class="modal-action"
+        style="max-width:220px;"
+        onclick="window.location.href='chat.html'">
+            OPEN CHAT ↗
+        </button>
+    </div>
+
+</section>
+
+<!-- SETTINGS -->
+
+<div class="modal" id="settingsModal" onclick="outsideClose(event,this)">
+
+    <div class="modal-content">
+
+        <div class="modal-header">
+            <h2>⚙ Settings</h2>
+            <button class="close" onclick="closeModal('settingsModal')">✕</button>
+        </div>
+
+        <div class="setting">
+            <label>Background Color</label>
+            <select onchange="changeColor(this.value)">
+                <option value="#00ffd5">Neon Teal</option>
+                <option value="#00aaff">Electric Blue</option>
+                <option value="#a855f7">Purple</option>
+                <option value="#ff3c9e">Pink</option>
+                <option value="#39ff72">Neon Green</option>
+                <option value="#ffb52e">Gold</option>
+            </select>
+        </div>
+
+        <div class="setting">
+            <label>Glow Intensity</label>
+            <input type="range" min="0" max="100" value="35"
+            oninput="changeGlow(this.value)">
+        </div>
+
+        <div class="setting toggle">
+            <label>Show Stars</label>
+            <input type="checkbox" checked onchange="toggleStars(this.checked)">
+        </div>
+
+        <div class="setting toggle">
+            <label>Show Grid</label>
+            <input type="checkbox" checked
+            onchange="document.querySelector('.grid-background').style.display=this.checked?'block':'none'">
+        </div>
+
+        <button class="modal-action" onclick="closeModal('settingsModal')">
+            Done
+        </button>
+
+    </div>
+</div>
+
+<!-- ACCOUNT -->
+
+<div class="modal" id="accountModal" onclick="outsideClose(event,this)">
+
+    <div class="modal-content">
+
+        <div class="modal-header">
+            <h2>◉ Account</h2>
+            <button class="close" onclick="closeModal('accountModal')">✕</button>
+        </div>
+
+        <div class="account-avatar">S</div>
+
+        <div style="text-align:center;margin-bottom:20px;">
+            <h2 id="accountName">Welcome!</h2>
+            <p style="color:#888;font-size:12px;margin-top:8px;">
+                Your Savnac profile
+            </p>
+        </div>
+
+        <div class="setting">
+            <label>Display Name</label>
+            <input type="text" id="displayName"
+            placeholder="Enter your name" maxlength="30">
+        </div>
+
+        <button class="modal-action" onclick="saveAccount()">
+            Save Profile
+        </button>
+
+        <button class="modal-action"
+        onclick="window.location.href='sign-in.html'">
+            OPEN ACCOUNT PAGE ↗
+        </button>
+
+    </div>
+</div>
+
+<!-- FOOTER -->
+
+<div class="footer">
+    POWERED BY SAVNAC
+    <div id="clock"></div>
+</div>
+
+<script>
+
+// STARS
+
+const stars = document.getElementById("stars");
+
+for(let i=0;i<300;i++){
+    const star=document.createElement("div");
+    const size=Math.random()*2.5+.5;
+
+    star.className="star";
+    star.style.width=size+"px";
+    star.style.height=size+"px";
+    star.style.left=Math.random()*100+"%";
+    star.style.top=Math.random()*100+"%";
+    star.style.setProperty("--duration",(Math.random()*4+2)+"s");
+    star.style.setProperty("--delay",(Math.random()*-6)+"s");
+
+    stars.appendChild(star);
+}
+
+// PAGE NAVIGATION
+
+function showPage(page){
+
+    document.querySelectorAll(".page").forEach(p=>{
+        p.classList.remove("active");
+    });
+
+    const selected=document.getElementById(page);
+
+    if(selected){
+        selected.classList.remove("active");
+        void selected.offsetWidth;
+        selected.classList.add("active");
+    }
+
+    document.querySelectorAll(".nav-links button").forEach(button=>{
+        button.classList.remove("active");
+    });
+
+    const navButton = [...document.querySelectorAll(".nav-links button")]
+        .find(button => button.textContent.trim().toLowerCase() ===
+            (page === "proxy" ? "proxy" : page));
+
+    if(navButton) navButton.classList.add("active");
+
+    window.scrollTo({top:0,behavior:"smooth"});
+}
+
+// GAMES SEARCH
+
+function searchGames(){
+
+    const query=document.getElementById("gameSearch")
+        .value.toLowerCase().trim();
+
+    document.querySelectorAll(".game-box").forEach(box=>{
+
+        const name=(box.dataset.name || "").toLowerCase();
+
+        box.style.display =
+            !query || name.includes(query) ? "block" : "none";
+
+    });
+
+}
+
+// PROXY SEARCH
+
+function proxySearch(event){
+
+    event.preventDefault();
+
+    const query=document.getElementById("proxyInput").value.trim();
+
+    if(!query)return;
+
+    let url;
+
+    if(/^https?:\/\//i.test(query)){
+        url=query;
+    }
+    else if(/^[\w-]+\.[a-z]{2,}(\/.*)?$/i.test(query)){
+        url="https://"+query;
+    }
+    else{
+        url="https://www.google.com/search?q="+encodeURIComponent(query);
+    }
+
+    window.open(url,"_blank","noopener");
+}
+
+// MODALS
+
+function openModal(id){
+    document.getElementById(id).classList.add("show");
+}
+
+function closeModal(id){
+    document.getElementById(id).classList.remove("show");
+}
+
+function outsideClose(event,modal){
+    if(event.target===modal){
+        modal.classList.remove("show");
+    }
+}
+
+// COLORS
+
+function changeColor(color){
+
+    document.documentElement.style.setProperty("--accent",color);
+
+    const shades={
+        "#00ffd5":"#00a995",
+        "#00aaff":"#0066aa",
+        "#a855f7":"#6722ad",
+        "#ff3c9e":"#aa1760",
+        "#39ff72":"#168d43",
+        "#ffb52e":"#a86c10"
+    };
+
+    document.documentElement.style.setProperty(
+        "--accent2",shades[color] || color
+    );
+}
+
+// GLOW
+
+function changeGlow(value){
+
+    document.querySelectorAll(".ambient").forEach(el=>{
+        el.style.opacity=value/100;
+    });
+
+}
+
+// STARS
+
+function toggleStars(enabled){
+    stars.style.display=enabled?"block":"none";
+}
+
+// ACCOUNT
+
+function saveAccount(){
+
+    const name=document.getElementById("displayName").value.trim();
+
+    if(!name){
+        alert("Enter a display name first!");
+        return;
+    }
+
+    try{
+        localStorage.setItem("savnac_display_name",name);
+    }catch(e){
+        alert("Could not save your profile.");
+        return;
+    }
+
+    updateAccount();
+    closeModal("accountModal");
+}
+
+function updateAccount(){
+
+    let name="";
+
+    try{
+        name=localStorage.getItem("savnac_display_name") || "";
+    }catch(e){}
+
+    document.getElementById("accountName").textContent=
+        name ? "Welcome, "+name+"!" : "Welcome!";
+
+    document.getElementById("displayName").value=name;
+}
+
+updateAccount();
+
+// CLOCK
+
+function updateClock(){
+
+    document.getElementById("clock").textContent=
+        new Date().toLocaleTimeString([],{
+            hour:"2-digit",
+            minute:"2-digit",
+            second:"2-digit"
+        });
+}
+
+updateClock();
+setInterval(updateClock,1000);
+
+</script>
+
+</body>
+</html>
