@@ -1,0 +1,6 @@
+services:
+  - type: web
+    name: sickdudesclub
+    runtime: static
+    buildCommand: ""
+    staticPublishPath: .
